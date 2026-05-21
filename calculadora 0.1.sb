@@ -1,0 +1,123 @@
+TextWindow.BackgroundColor = " blue "
+TextWindow.WriteLine (" Esteban Arango")
+TextWindow.WriteLine (" 4to baco " )
+
+
+GraphicsWindow.Title = "Calculadora - Proyecto 4to Bach"
+GraphicsWindow.Width = 320
+GraphicsWindow.Height = 450
+GraphicsWindow.BackgroundColor = "Black" 
+
+GraphicsWindow.BrushColor = "Yellow"
+GraphicsWindow.FillRectangle(5, 5, 310, 60) 
+
+GraphicsWindow.BrushColor = "Blue"
+GraphicsWindow.FillRectangle(5, 70, 310, 370) 
+
+GraphicsWindow.FontSize = 20
+pantalla = Controls.AddTextBox(15, 15)
+Controls.SetSize(pantalla, 290, 40)
+
+textoPantalla = ""
+operador1 = 0
+operacion = ""
+
+GraphicsWindow.BrushColor = "Black"
+GraphicsWindow.FontSize = 18
+
+' Botones de Números y C
+btn7 = Controls.AddButton(" 7 ", 20, 90)
+btn8 = Controls.AddButton(" 8 ", 95, 90)
+btn9 = Controls.AddButton(" 9 ", 170, 90)
+btnBorrar = Controls.AddButton("  C  ", 245, 90) 
+
+btn4 = Controls.AddButton(" 4 ", 20, 160)
+btn5 = Controls.AddButton(" 5 ", 95, 160)
+btn6 = Controls.AddButton(" 6 ", 170, 160)
+btnSuma = Controls.AddButton("  +  ", 245, 160)
+
+btn1 = Controls.AddButton(" 1 ", 20, 230)
+btn2 = Controls.AddButton(" 2 ", 95, 230)
+btn3 = Controls.AddButton(" 3 ", 170, 230)
+btnResta = Controls.AddButton("  -   ", 245, 230)
+
+btn0 = Controls.AddButton("    0    ", 20, 300)
+btnMult = Controls.AddButton("  *   ", 170, 300)
+btnDiv = Controls.AddButton("  /   ", 245, 300)
+
+' Botón de Igual
+GraphicsWindow.BrushColor = "Red"
+btnIgual = Controls.AddButton("      =      ", 20, 370)
+Controls.SetSize(btnIgual, 280, 40)
+
+Controls.ButtonClicked = AlPresionarBoton
+
+Sub AlPresionarBoton
+  ultimo = Controls.LastClickedButton
+  
+  ' Números
+  If (ultimo = btn1) Then
+    textoPantalla = textoPantalla + "1"
+  ElseIf (ultimo = btn2) Then
+    textoPantalla = textoPantalla + "2"
+  ElseIf (ultimo = btn3) Then
+    textoPantalla = textoPantalla + "3"
+  ElseIf (ultimo = btn4) Then
+    textoPantalla = textoPantalla + "4"
+  ElseIf (ultimo = btn5) Then
+    textoPantalla = textoPantalla + "5"
+  ElseIf (ultimo = btn6) Then
+    textoPantalla = textoPantalla + "6"
+  ElseIf (ultimo = btn7) Then
+    textoPantalla = textoPantalla + "7"
+  ElseIf (ultimo = btn8) Then
+    textoPantalla = textoPantalla + "8"
+  ElseIf (ultimo = btn9) Then
+    textoPantalla = textoPantalla + "9"
+  ElseIf (ultimo = btn0) Then
+    textoPantalla = textoPantalla + "0"
+  
+  ' Botón Borrar
+  ElseIf (ultimo = btnBorrar) Then
+    textoPantalla = ""
+    operador1 = 0
+    operacion = ""
+    
+  ' Operaciones
+  ElseIf (ultimo = btnSuma) Then
+    operador1 = textoPantalla
+    operacion = "+"
+    textoPantalla = ""
+  ElseIf (ultimo = btnResta) Then
+    operador1 = textoPantalla
+    operacion = "-"
+    textoPantalla = ""
+  ElseIf (ultimo = btnMult) Then
+    operador1 = textoPantalla
+    operacion = "*"
+    textoPantalla = ""
+  ElseIf (ultimo = btnDiv) Then
+    operador1 = textoPantalla
+    operacion = "/"
+    textoPantalla = ""
+    
+  ' Resultado (Igual)
+  ElseIf (ultimo = btnIgual) Then
+    If (operacion = "+") Then
+      textoPantalla = operador1 + textoPantalla
+    ElseIf (operacion = "-") Then
+      textoPantalla = operador1 - textoPantalla
+    ElseIf (operacion = "*") Then
+      textoPantalla = operador1 * textoPantalla
+    ElseIf (operacion = "/") Then
+      If (textoPantalla <> 0) Then
+        textoPantalla = operador1 / textoPantalla
+      Else
+        textoPantalla = "Error"
+      EndIf
+    EndIf
+    operacion = ""
+  EndIf
+  
+  Controls.SetTextBoxText(pantalla, textoPantalla)
+EndSub
